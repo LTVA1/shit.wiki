@@ -1,0 +1,19 @@
+## Chip
+
+When several waveforms are enabled, the resulting wave is bitwise AND of enabled waves given that each waveform signal is 16-bit full amplitude unsigned integer. Volume is applied after these operations.
+
+Pulse width: `0` = 0%, `0xFF` = 100%.
+
+|===
+| **Address** | `7` | `6` | `5` | `4` | `3` | `2` | `1` | `0`
+| `$0` 8+^| Frequency (7:0)
+| `$1` 8+^| Frequency (15:8)
+| `$2` | Noise | Pulse | Triangle | Sawtooth 4+^| Pulse width (3:0)
+| `$3` 4+^| Pulse width (7:4) 4+^| Filter cutoff (3:0)
+| `$4` 8+^| Filter cutoff (11:4)
+| `$5` 4+^| Filter resonance | Filter enable | Enable lowpass | Enable highpass | Enable bandpass
+| `$6` 8+^| Panning (`0` = left, `0x80` = center, `0xff` = right)
+| `$7` 8+^| Volume
+
+|===
+
